@@ -8,4 +8,5 @@ manual-changelog:
 
 ignore:
   - curseforge
+  - docs
   - "*.zip"

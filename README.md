@@ -27,6 +27,11 @@ Available in **English**, **Spanish**, **French**, **German** and **Japanese**. 
 - Next to the vendor window: what to buy to restock your selected poisons (PvE + PvP amounts are added), the total cost and the price in every city according to your reputation.
 - Works with vendors that sell poisons or poison reagents. Reagents are calculated from your Poisons recipes.
 - **Buy** queues the purchases (packs such as vials are counted by unit, so shared reagents are bought once), then the window switches to **Crafting**.
+
+![The Restock window next to a poison vendor: poisons to craft, reagents to buy, total cost and price per city](docs/screenshots/poison-vendor.png)
+
+![Chat after buying: the items received and "purchase complete" with the amount spent](docs/screenshots/purchase-complete.png)
+
 - Crafting takes two clicks on the same button: **Craft** opens Poisons and, once the recipe is loaded, the button turns into **Start**. If the game stops after one, it shows **Continue N**.
 
 ### Combat warning
@@ -35,6 +40,11 @@ Available in **English**, **Spanish**, **French**, **German** and **Japanese**. 
 ## Rogues and Druids: combat bars
 
 A small frame for your enemy target: **combo points**, **energy** (rage in Bear Form), **mana** (Druids) and **target health**. It can sit on top of the target's nameplate.
+
+<p>
+  <img src="docs/screenshots/combat-bars.png" alt="Combat bars on their own: combo points, energy and target health, with Shank on the left" height="300">
+  <img src="docs/screenshots/combat-bars-nameplate.png" alt="Combat bars on top of the target's nameplate: combo points and energy, with Shank on the left" height="300">
+</p>
 
 - **Rogue**: *Shank* on the left of the energy bar, with its cooldown. It glows when it is ready and its energy would not be wasted.
 - **Druid**: *Shifting Power* on the left, *Clearcasting* on the right while it is active.
