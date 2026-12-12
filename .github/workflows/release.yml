@@ -1,0 +1,24 @@
+# Al subir una etiqueta (git tag v1.0.2 && git push --tags), empaqueta el
+# addon y lo sube a CurseForge y a GitHub Releases.
+# Necesita el secreto CF_API_KEY (Settings > Secrets and variables > Actions)
+# y la línea "## X-Curse-Project-ID: <número>" en StealthBuddies.toc.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: BigWigsMods/packager@v2

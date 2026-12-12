@@ -7,7 +7,7 @@
 - Queued buying waits until the items reach your bags before checking what is still missing. With a slow connection it used to buy again (an extra pack of vials, for example).
 - The "purchase complete" message shows what you actually spent.
 - The vendor and crafting window no longer try to change while you are in combat (it updates when combat ends).
-- Combat bars remember the tracked ability by spell ID, so it keeps working if the game language changes. The Druid buff name now follows the game language.
+- Combat bars always track your class ability (Shank, Shifting Power) and the Druid buff (Clearcasting), looked up by spell ID, so they work in any game language. The boxes to type another ability or buff are gone.
 - The bundled Japanese font is reduced to the characters the addon uses (4.6 MB to 0.36 MB).
 - Less work every second for the poison bar (the weapon list is only rebuilt when bags or equipment change).
 

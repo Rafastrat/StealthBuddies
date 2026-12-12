@@ -216,29 +216,45 @@ local function parseGain(text)
 end
 C.ParseGain = parseGain
 
+-- Habilidad por defecto de cada clase, por número de hechizo (rangos de
+-- menor a mayor): no depende del nombre ni del idioma del juego.
+C.DEFAULT_SPELLS = {
+    ROGUE = { 1329283, 1329549 }, -- Apuñalar / Shank, rangos 1 y 2
+    DRUID = { 1322605 },          -- Poder cambiante / Shifting Power
+}
+
+-- Rango más alto aprendido de la habilidad por defecto (o nil).
+local function defaultSpell()
+    local ids = C.DEFAULT_SPELLS[ns.class] or {}
+    for i = #ids, 1, -1 do
+        if IsPlayerSpell(ids[i]) then return ids[i] end
+    end
+end
+
+-- Nombre de la habilidad por defecto en el idioma del juego (aunque aún no
+-- esté aprendida).
+function C.DefaultSpellName()
+    for _, id in ipairs(C.DEFAULT_SPELLS[ns.class] or {}) do
+        local info = safe(C_Spell.GetSpellInfo, id)
+        local name = info and plain(info.name)
+        if name and name ~= "" then return name end
+    end
+end
+
+-- La habilidad que se vigila es siempre la de la clase, por número de
+-- hechizo (el rango más alto aprendido).
 function C.FindSpell()
     C.spellID, C.gain = nil, nil
-    local name = cfg and cfg.spell
-    if not name or name == "" then return end
-    local info = safe(C_Spell.GetSpellInfo, name)
-    local id = info and info.spellID
-    -- Por nombre no se encuentra (otro idioma del juego...): probar con el
-    -- número de hechizo que se encontró la última vez.
-    if (not id or not IsPlayerSpell(id)) and cfg.spellID and IsPlayerSpell(cfg.spellID) then
-        local byID = safe(C_Spell.GetSpellInfo, cfg.spellID)
-        if byID and byID.name and not isSecret(byID.name) then
-            info, id = byID, cfg.spellID
-            cfg.spell = byID.name
-        end
-    end
-    if not id or not IsPlayerSpell(id) then return end
-    cfg.spellID = id
+    if not cfg then return end
+    local id = defaultSpell()
+    local info = id and safe(C_Spell.GetSpellInfo, id)
+    if not (id and info) then return end
     C.spellID = id
     C.icon = info.iconID
     local text = safe(C_Spell.GetSpellDescription, id)
     C.gain = (text and not isSecret(text)) and parseGain(text) or nil
     if debugOn() then
-        dlog("combate: %s = hechizo %d, otorga %s de energía", name, id, tostring(C.gain))
+        dlog("combate: habilidad = hechizo %d, otorga %s de energía", id, tostring(C.gain))
     end
 end
 
@@ -413,7 +429,11 @@ local function findProc()
             if aura then return aura, "id " .. id end
         end
     end
-    local name = cfg.proc
+    -- Si el juego no da el aura por su número (API antigua o otro número en
+    -- Forever), se busca por el nombre de Lanzamiento libre en el idioma del
+    -- juego y se apunta el número que tenga.
+    local info = safe(C_Spell.GetSpellInfo, PROC_IDS[1])
+    local name = info and plain(info.name)
     if not name or name == "" then return end
     for i = 1, 40 do
         local a = safe(C_UnitAuras.GetAuraDataByIndex, "player", i, "HELPFUL")

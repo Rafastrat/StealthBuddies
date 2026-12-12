@@ -2,6 +2,12 @@
 
 Helper addon for **Rogues** and **Druids** in WoW Forever.
 
+Made for the WoW Forever client (Interface 16001).
+
+## Installation
+
+Install it with the CurseForge app, or unzip it into your Forever `Interface\AddOns` folder so that you have `Interface\AddOns\StealthBuddies\StealthBuddies.toc`. Then type `/sbud` in game.
+
 Available in **English**, **Spanish**, **French**, **German** and **Japanese**. It starts in your game's language; pick another one in the **General** tab of the settings (saved for all your characters, applies after reloading the interface).
 
 - **Japanese** uses the font included with the addon, *BIZ UDGothic* (Morisawa), because the game's fonts have no kanji outside Asian clients. Chat messages stay in English, because the chat font cannot show Japanese.
@@ -20,7 +26,8 @@ Available in **English**, **Spanish**, **French**, **German** and **Japanese**. 
 ### Poison vendor
 - Next to the vendor window: what to buy to restock your selected poisons (PvE + PvP amounts are added), the total cost and the price in every city according to your reputation.
 - Works with vendors that sell poisons or poison reagents. Reagents are calculated from your Poisons recipes.
-- **Buy** queues the purchases, then the window switches to **Crafting**, with one button per poison to craft what is missing.
+- **Buy** queues the purchases (packs such as vials are counted by unit, so shared reagents are bought once), then the window switches to **Crafting**.
+- Crafting takes two clicks on the same button: **Craft** opens Poisons and, once the recipe is loaded, the button turns into **Start**. If the game stops after one, it shows **Continue N**.
 
 ### Combat warning
 - A whisper-coloured chat message (with the whisper sound) when you enter combat with an unpoisoned weapon.
@@ -62,7 +69,7 @@ The Japanese font `Fonts/BIZUDGothic-Regular.ttf` is © The BIZ UDGothic Project
 Ayudas para **pícaros** y **druidas** en WoW Forever.
 
 - **Barra de venenos**: un clic para aplicar venenos y piedras de afilar a cada arma, perfiles PvE y PvP con su propio orden y sugerencia de venenos PvP al seleccionar a un jugador enemigo.
-- **Vendedor de venenos**: qué comprar para reponer, coste, precios por ciudad según tu reputación, compra en cola y fabricación con un botón.
+- **Vendedor de venenos**: qué comprar para reponer (los packs, como los viales, se cuentan por unidades), coste, precios por ciudad según tu reputación, compra en cola y fabricación en dos clics: **Fabricar** abre Venenos y **Comenzar** fabrica.
 - **Aviso** con color y sonido de susurro al entrar en combate sin veneno.
 - **Barras de combate** (pícaros y druidas): puntos de combo, energía o ira, maná y vida del objetivo, con Apuñalar o Poder cambiante y Lanzamiento libre.
 

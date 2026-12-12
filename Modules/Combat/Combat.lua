@@ -21,27 +21,8 @@ local DEFAULTS = {
     locked = false,
 }
 
--- Habilidad a vigilar y beneficio del druida, por clase. Con el número de
--- hechizo el nombre sale en el idioma del juego; sin él (o si el juego no lo
--- conoce), se usa el nombre en inglés o en español.
-local ES = GetLocale():sub(1, 2) == "es"
-local SPELL_ID = {
-    ROGUE = nil, -- Apuñalar / Shank: poner aquí su número de hechizo
-    DRUID = nil, -- Poder cambiante / Shifting Power: ídem
-}
-local SPELL = {
-    ROGUE = ES and "Apuñalar" or "Shank",
-    DRUID = ES and "Poder cambiante" or "Shifting Power",
-}
-local PROC_ID = 16870 -- Lanzamiento libre (druida)
-local PROC = ES and "Lanzamiento libre" or "Clearcasting"
-
-local function spellName(id)
-    if not id then return end
-    local ok, info = pcall(C_Spell.GetSpellInfo, id)
-    local name = ok and type(info) == "table" and info.name
-    if name and not ns.isSecret(name) and name ~= "" then return name end
-end
+-- La habilidad (Apuñalar / Poder cambiante) y el beneficio del druida
+-- (Lanzamiento libre) van por número de hechizo: ver Ability.lua.
 
 ------------------------------------------------------------------------
 -- Pestaña "Combate"
@@ -117,60 +98,17 @@ check(-162, L["On top of the target's nameplate"],
 check(-210, L["Lock position"], nil,
     function() return cfg.locked end, function(v) cfg.locked = v end)
 
--- Habilidad a vigilar a la izquierda de la energía.
+-- Habilidad que se vigila a la izquierda de la energía: la de tu clase.
 local spellLabel = page:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 spellLabel:SetPoint("TOPLEFT", 8, -246)
-spellLabel:SetText(L["Ability to track"])
-local spellBox = CreateFrame("EditBox", nil, page, "InputBoxTemplate")
-spellBox:SetSize(150, 20)
-spellBox:SetAutoFocus(false)
-spellBox:SetPoint("LEFT", spellLabel, "RIGHT", 12, 0)
-local function applySpell(self)
-    local v = strtrim(self:GetText() or "")
-    if v ~= "" then
-        -- Otro nombre: olvidar el número de hechizo de la habilidad anterior.
-        if v ~= cfg.spell then cfg.spellID = nil end
-        cfg.spell = v
-    end
-    self:SetText(cfg.spell)
-    self:ClearFocus()
-    C.FindSpell()
-    C.Refresh()
-    page.Refresh()
-end
-spellBox:SetScript("OnEnterPressed", applySpell)
-spellBox:SetScript("OnEditFocusLost", applySpell)
-spellBox:SetScript("OnEscapePressed", function(self) self:SetText(cfg.spell); self:ClearFocus() end)
-addTooltip(spellBox, L["Ability to track"],
-    L["Name as shown in your spellbook. Its icon appears to the left of the energy bar with its cooldown, and it glows when it is ready and the energy it grants would not be wasted (if it grants no energy, or in Bear Form, it glows when ready)."])
 local spellInfo = page:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 spellInfo:SetPoint("TOPLEFT", spellLabel, "BOTTOMLEFT", 0, -8)
 spellInfo:SetPoint("RIGHT", page, "RIGHT", -8, 0)
 spellInfo:SetJustifyH("LEFT")
 
--- Druida: beneficio a vigilar a la derecha de la energía.
-local procLabel = page:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-procLabel:SetPoint("TOPLEFT", 8, -290)
-procLabel:SetText(L["Buff to track"])
-local procBox = CreateFrame("EditBox", nil, page, "InputBoxTemplate")
-procBox:SetSize(150, 20)
-procBox:SetAutoFocus(false)
-procBox:SetPoint("LEFT", procLabel, "RIGHT", 12, 0)
-local function applyProc(self)
-    local v = strtrim(self:GetText() or "")
-    if v ~= "" and v ~= cfg.proc then cfg.proc = v; cfg.procIDs = {} end
-    self:SetText(cfg.proc)
-    self:ClearFocus()
-end
-procBox:SetScript("OnEnterPressed", applyProc)
-procBox:SetScript("OnEditFocusLost", applyProc)
-procBox:SetScript("OnEscapePressed", function(self) self:SetText(cfg.proc); self:ClearFocus() end)
-addTooltip(procBox, L["Buff to track (Druid)"],
-    L["Name of the buff as shown on your buff bar. While you have it, its icon appears to the right of the energy bar (or rage, in Bear Form) with the glow."])
-
 local resetBtn = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
 resetBtn:SetSize(190, 24)
-resetBtn:SetPoint("TOPLEFT", 6, -326)
+resetBtn:SetPoint("TOPLEFT", 6, -296)
 resetBtn:SetText(L["Reset position"])
 resetBtn:SetScript("OnClick", function() cfg.pos = nil; C.Place() end)
 local testBtn = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
@@ -184,16 +122,12 @@ page.Refresh = function()
     for _, cb in ipairs(widgets) do cb.Refresh() end
     widthBox.Refresh()
     heightBox.Refresh()
-    if not spellBox:HasFocus() then spellBox:SetText(cfg.spell) end
-    local druid = ns.class == "DRUID"
-    procLabel:SetShown(druid)
-    procBox:SetShown(druid)
-    if druid and not procBox:HasFocus() then procBox:SetText(cfg.proc) end
+    spellLabel:SetText(format(L["Ability to track: %s"], C.DefaultSpellName() or "-"))
     if C.spellID then
         spellInfo:SetText(format(L["|cff00ff00Learned|r (spell %d). Grants: %s."], C.spellID,
             C.gain and (C.gain .. L[" energy"]) or L["|cffff5555not found in its description|r"]))
     else
-        spellInfo:SetText(L["|cff999999Not learned (or the name does not match): its icon is not shown.|r"])
+        spellInfo:SetText(L["|cff999999Not learned yet: its icon is not shown.|r"])
     end
 end
 
@@ -238,11 +172,9 @@ ns.RegisterModule("Combat", {
         for k, v in pairs(DEFAULTS) do
             if c[k] == nil then c[k] = v end
         end
-        if c.spell == nil then
-            c.spell = spellName(SPELL_ID[ns.class]) or SPELL[ns.class]
-            c.spellID = SPELL_ID[ns.class]
-        end
-        if c.proc == nil then c.proc = spellName(PROC_ID) or PROC end
+        -- Habilidad y beneficio van por número de hechizo: se borran los
+        -- nombres que guardaban las versiones anteriores.
+        c.spell, c.spellID, c.proc = nil, nil, nil
     end,
     OnLogin = function()
         for _, e in ipairs({ "PLAYER_TARGET_CHANGED", "NAME_PLATE_UNIT_ADDED", "NAME_PLATE_UNIT_REMOVED",

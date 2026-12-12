@@ -1,0 +1,11 @@
+# Empaquetador de CurseForge / BigWigs. Los archivos que empiezan por punto
+# (.git, .gitignore, .pkgmeta, .github...) se excluyen siempre.
+package-as: StealthBuddies
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - curseforge
+  - "*.zip"
