@@ -1,0 +1,45 @@
+## Interface: 16001
+## Title: Stealth Buddies
+## Notes: Rogue and Druid helper: one-click poison bar with PvE/PvP profiles, poison vendor restock and crafting, a whisper-style warning when you enter combat without poisons, and combat bars (combo points, energy or rage, mana and target health). /sbud
+## Notes-esES: Ayudas para pícaros y druidas: barra de venenos con perfiles PvE/PvP, reposición y fabricación en el vendedor de venenos, aviso al entrar en combate sin veneno y barras de combate (combo, energía o ira, maná y vida del objetivo). /sbud
+## Notes-esMX: Ayudas para pícaros y druidas: barra de venenos con perfiles PvE/PvP, reposición y fabricación en el vendedor de venenos, aviso al entrar en combate sin veneno y barras de combate (combo, energía o ira, maná y vida del objetivo). /sbud
+## Notes-frFR: Aide pour voleurs et druides : barre de poisons avec profils JcE/JcJ, réapprovisionnement et fabrication chez le marchand de poisons, avertissement en entrant en combat sans poison et barres de combat (combo, énergie ou rage, mana et vie de la cible). /sbud
+## Notes-deDE: Hilfe für Schurken und Druiden: Giftleiste mit PvE/PvP-Profilen, Auffüllen und Herstellen beim Gifthändler, Warnung beim Kampfbeginn ohne Gift und Kampfleisten (Combopunkte, Energie oder Wut, Mana und Gesundheit des Ziels). /sbud
+## Author: Tamayo Nightshade
+## Version: 1.0.1
+## IconTexture: Interface\Icons\Ability_Stealth
+## SavedVariables: StealthBuddiesDB
+## SavedVariablesPerCharacter: StealthBuddiesCharDB
+# Al crear el proyecto en CurseForge, añadir aquí su número:
+# ## X-Curse-Project-ID: 000000
+
+# Núcleo
+Core\Core.lua
+
+# Traducciones (el inglés va en el código)
+Locales\esES.lua
+Locales\frFR.lua
+Locales\deDE.lua
+Locales\jaJP.lua
+
+Core\Widgets.lua
+Core\Config.lua
+Core\Minimap.lua
+
+# Módulo Poisons (venenos)
+Modules\Poisons\Data.lua
+Modules\Poisons\Items.lua
+Modules\Poisons\Weapons.lua
+Modules\Poisons\Recipes.lua
+Modules\Poisons\Bar.lua
+Modules\Poisons\Options.lua
+Modules\Poisons\Merchant.lua
+Modules\Poisons\Crafting.lua
+Modules\Poisons\Buying.lua
+Modules\Poisons\Warning.lua
+Modules\Poisons\Poisons.lua
+
+# Módulo Combat (combate)
+Modules\Combat\Bars.lua
+Modules\Combat\Ability.lua
+Modules\Combat\Combat.lua

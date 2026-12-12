@@ -1,0 +1,11 @@
+# Copias de seguridad y paquetes generados
+*.zip
+
+# macOS
+.DS_Store
+._*
+
+# Editores
+.vscode/
+.idea/
+*.swp
