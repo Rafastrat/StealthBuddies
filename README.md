@@ -1,3 +1,5 @@
+<img src="docs/logo.png" alt="Stealth Buddies logo" width="128" align="right">
+
 # Stealth Buddies
 
 Helper addon for **Rogues** and **Druids** in WoW Forever.
