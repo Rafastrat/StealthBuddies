@@ -43,6 +43,8 @@ Available in **English**, **Spanish**, **French**, **German** and **Japanese**. 
 ### Combat warning
 - A whisper-coloured chat message (with the whisper sound) when you enter combat with an unpoisoned weapon.
 
+![Whisper-coloured warning in chat: your weapons have no poison](docs/screenshots/combat-warning.png)
+
 ## Rogues and Druids: combat bars
 
 A small frame for your enemy target: **combo points**, **energy** (rage in Bear Form), **mana** (Druids) and **target health**. It can sit on top of the target's nameplate.
