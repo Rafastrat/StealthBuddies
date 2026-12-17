@@ -34,6 +34,12 @@ Available in **English**, **Spanish**, **French**, **German** and **Japanese**. 
 
 - Crafting takes two clicks on the same button: **Craft** opens Poisons and, once the recipe is loaded, the button turns into **Start**. If the game stops after one, it shows **Continue N**.
 
+<p>
+  <img src="docs/screenshots/crafting-1-craft.png" alt="Crafting window: Craft button for a poison that is missing 6" height="200">
+  <img src="docs/screenshots/crafting-2-start.png" alt="Poisons is open and the button now says Start" height="200">
+  <img src="docs/screenshots/crafting-3-in-progress.png" alt="Crafting in progress: 3 left" height="200">
+</p>
+
 ### Combat warning
 - A whisper-coloured chat message (with the whisper sound) when you enter combat with an unpoisoned weapon.
 

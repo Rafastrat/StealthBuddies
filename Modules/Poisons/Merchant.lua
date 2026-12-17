@@ -116,6 +116,18 @@ end
 
 local merchant = makeWindow("StealthBuddiesMerchant", 330, 200, L["Stealth Buddies - Restock"])
 merchant:SetFrameStrata("HIGH")
+
+-- Escape la cierra, como las ventanas del juego. En combate no: lleva
+-- botones seguros (los de Fabricación) y el juego bloquea ocultarla ahí, así
+-- que al entrar en combate se quita de la lista y al salir se vuelve a poner
+-- (Poisons.lua, PLAYER_REGEN_*).
+merchant.SetEscClose = function(on)
+    for i = #UISpecialFrames, 1, -1 do
+        if UISpecialFrames[i] == "StealthBuddiesMerchant" then tremove(UISpecialFrames, i) end
+    end
+    if on then tinsert(UISpecialFrames, "StealthBuddiesMerchant") end
+end
+merchant.SetEscClose(not InCombatLockdown())
 local mRows, rRows, cityLines = {}, {}, {}
 local plan, here = {}, nil -- plan = lista de compras
 

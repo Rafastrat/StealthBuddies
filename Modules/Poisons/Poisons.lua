@@ -31,9 +31,11 @@ local function handle(event, ...)
         invalidateWeapons()
     end
     if event == "PLAYER_REGEN_DISABLED" then
+        merchant.SetEscClose(false)
         warnNoPoison()
         return
     end
+    if event == "PLAYER_REGEN_ENABLED" then merchant.SetEscClose(true) end
     if event == "PLAYER_REGEN_ENABLED" and merchant.combatPending then
         -- Cambios de la ventana del vendedor que llegaron en combate.
         merchant.combatPending = nil
